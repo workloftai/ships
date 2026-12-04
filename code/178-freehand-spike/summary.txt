@@ -1,0 +1,29 @@
+runs: 64  errors: 0
+
+== all 8 tasks
+model             arm               pass  turns   in_tok  out_tok    cost$   secs
+claude-haiku-5-5  prescriptive    14/16     5.4    12044     1502    0.190   15.4
+claude-haiku-5-5  freehand        16/16     4.1     7718      994    0.141   10.6
+claude-opus-5-5   prescriptive    15/16     5.1     8465     1299    0.774   22.2
+claude-opus-5-5   freehand        16/16     3.8     6200      788    0.584   14.3
+
+== excluding slow_build (timeout probe)
+model             arm               pass  turns   in_tok  out_tok    cost$   secs
+claude-haiku-5-5  prescriptive    14/14     4.9    11648     1438    0.163    8.1
+claude-haiku-5-5  freehand        14/14     4.3     8484     1101    0.136    6.7
+claude-opus-5-5   prescriptive    14/14     4.5     7499     1234    0.644   13.7
+claude-opus-5-5   freehand        14/14     3.9     6775      859    0.559   10.7
+
+per-task freehand cost / prescriptive cost (both reps summed):
+claude-haiku-5-5 build_cli=1.07 csv_agg=0.74 find_needle=0.88 fix_bug=0.83 json_flatten=0.91 log_parse=0.66 multi_fix=0.70 slow_build=0.17
+claude-opus-5-5 build_cli=0.73 csv_agg=0.72 find_needle=0.88 fix_bug=0.64 json_flatten=0.99 log_parse=1.24 multi_fix=0.83 slow_build=0.19
+
+slow_build detail:
+claude-haiku-5-5 prescriptive False 9 81.5
+claude-haiku-5-5 freehand True 3 37.3
+claude-opus-5-5 prescriptive False 8 66.5
+claude-opus-5-5 freehand True 3 39.7
+claude-haiku-5-5 prescriptive False 8 51.9
+claude-haiku-5-5 freehand True 3 37.5
+claude-opus-5-5 prescriptive True 10 97.1
+claude-opus-5-5 freehand True 3 39.9
