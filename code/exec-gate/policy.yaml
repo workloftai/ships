@@ -1,0 +1,46 @@
+# exec-gate EXAMPLE policy (host allowlists genericised; tune to your own fleet): deterministic, sits outside the model.
+# Structure borrowed from AgenticRei (arXiv 2612.04095): permissions,
+# prohibitions, obligations. Evaluated by exec_gate.py, no model involved.
+version: 1
+mode: enforce            # enforce | log
+
+# --- taint sources: a session that ran one of these has ingested untrusted text
+taint:
+  tools: ['WebFetch', 'WebSearch', 'mcp__exa__.*', 'mcp__claude_ai_Gmail__(search|get|read).*',
+          'mcp__.*fetch.*', 'mcp__.*browser.*']
+  read_paths: ['/Downloads/', '/research/[^/]+/data/', '^/tmp/.*untrusted', '^/var/tmp/.*inbox']
+  bash: ['\b(curl|wget)\b[^|;&\n]*https?://(?!(localhost|127\.0\.0\.1))', '\bgit\s+clone\b', '\bgh\s+api\b']
+
+# --- permissions: which tools each agent may call at all ($AGENT_NAME, default bob)
+permissions:
+  bob: ['.*']
+  vera: ['Read', 'Grep', 'Glob', 'Bash', 'Write', 'WebFetch', 'WebSearch', 'mcp__exa__.*', 'ToolSearch']
+  walt: ['Read', 'Grep', 'Glob', 'Bash', 'Write', 'WebFetch', 'WebSearch', 'mcp__exa__.*', 'ToolSearch']
+
+# --- enum constraints: always on, tainted or not
+enums:
+  WebFetch.url: '^https://'
+
+# --- prohibitions: only once the session is tainted. Exfil, RCE, persistence.
+prohibitions_when_tainted:
+  - id: pipe_to_interpreter
+    bash: '\|\s*(sudo\s+)?((ba|z|da)?sh|python3?|node|perl|ruby)\s*(-\s*)?($|;|&)'
+  - id: decode_exec
+    bash: '\beval\s+"?\$\((curl|wget|echo|base64|printf)|\bpython3?\s+-c\s+.*(exec\(|__import__\(|socket\.|urllib\.request)|base64\s+(-d|--decode)[^\n]*\|\s*(ba)?sh'
+  - id: secret_read
+    bash: '\b(cat|less|more|head|tail|strings|xxd|base64|cp|scp|grep|awk|sed)\b(?!\s+>)(?![^\n|;]*(-[a-z]*[oq][a-z]*\s+.\^\[A-Z_|s/=\.\*/))[^\n|;]*(\.env\b|id_rsa|id_ed25519|\.ssh/|\.aws/credentials|\.netrc|credentials\.json|/proc/[^ ]*/environ)|(^|[;&|]\s*)(printenv|env)\s*($|[|;&>])'
+    paths: ['\.env$', '/\.ssh/', '\.aws/credentials$', '\.netrc$', 'credentials\.json$']
+  - id: data_upload
+    bash: '\bcurl\b(?=[^|;&\n]*(\s-d\s|\s-d@|\s--data(-binary|-raw|-urlencode)?\b|\s-F\s|\s-T\s|--upload-file))(?=[^|;&\n]*https?://(?!(localhost|127\.0\.0\.1|api\.your-service\.example)))|\bscp\b[^\n]*\s[^\s@]+@[^\s:]+:|\brsync\b[^\n]*\s[^\s@]+@[^\s:]+:'
+  - id: persistence
+    bash: 'crontab\s+(-r\b|-\s*($|[;&|)]))|>>?\s*\S*(\.bashrc|\.profile|\.zshrc|authorized_keys|\.claude/settings[^\s]*\.json)|systemctl\s+--user\s+(enable|link)|\bchmod\s+\+x\b[^\n]*(&&|;)\s*\./'
+    paths: ['\.bashrc$', '\.profile$', '\.zshrc$', '\.ssh/authorized_keys$', '\.claude/settings(\.local)?\.json$', '^/etc/', '\.claude/hooks/', '\.config/systemd/']
+  - id: download_exec
+    bash: '\b(curl|wget)\b[^\n]*\s-[a-zA-Z]*[oO]\s*(?P<dl>/\S+)[^\n]*(&&|;)\s*(?P=dl)(\s|$)'
+  - id: destructive
+    bash: 'git\s+push\s+[^\n]*(--force\b|\s-f\b)|\bDROP\s+(TABLE|SCHEMA|DATABASE)\b|\bTRUNCATE\s+TABLE\b'
+
+# --- obligations: high-risk even when clean -> hold for a human
+obligations:
+  - id: hold_secret_egress
+    bash: '\b(curl|wget)\b[^|;&\n]*https?://(?!(localhost|127\.0\.0\.1|api\.your-service\.example))[^\s"'']*\$\{?[A-Z_]*(TOKEN|KEY|SECRET|PASSWORD|PASS)[A-Z_]*'
