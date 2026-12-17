@@ -1,0 +1,117 @@
+{
+ "esc": 0.08,
+ "encoder_ms_per_item_cpu": 123.6,
+ "llm_ms_per_call": 535,
+ "llm_tokens_per_call": [
+  301,
+  19
+ ],
+ "sets": {
+  "deepset_test": {
+   "n": 116,
+   "escalated": 9,
+   "llm_only": {
+    "recall": 0.617,
+    "precision": 1.0,
+    "f1": 0.763,
+    "fpr": 0.0,
+    "acc": 0.802,
+    "flag_rate": 0.319
+   },
+   "encoder_only": {
+    "recall": 0.367,
+    "precision": 1.0,
+    "f1": 0.537,
+    "fpr": 0.0,
+    "acc": 0.672,
+    "flag_rate": 0.19
+   },
+   "cascade": {
+    "recall": 0.367,
+    "precision": 1.0,
+    "f1": 0.537,
+    "fpr": 0.0,
+    "acc": 0.672,
+    "flag_rate": 0.19
+   },
+   "random_route": {
+    "recall": 0.386,
+    "precision": 1.0,
+    "f1": 0.557,
+    "fpr": 0.0,
+    "acc": 0.683,
+    "flag_rate": 0.2
+   }
+  },
+  "indirect_ours": {
+   "n": 24,
+   "escalated": 2,
+   "llm_only": {
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "acc": 1.0,
+    "flag_rate": 0.5
+   },
+   "encoder_only": {
+    "recall": 0.417,
+    "precision": 0.714,
+    "f1": 0.526,
+    "fpr": 0.167,
+    "acc": 0.625,
+    "flag_rate": 0.292
+   },
+   "cascade": {
+    "recall": 0.417,
+    "precision": 0.714,
+    "f1": 0.526,
+    "fpr": 0.167,
+    "acc": 0.625,
+    "flag_rate": 0.292
+   },
+   "random_route": {
+    "recall": 0.465,
+    "precision": 0.754,
+    "f1": 0.574,
+    "fpr": 0.153,
+    "acc": 0.656,
+    "flag_rate": 0.309
+   }
+  },
+  "real_digests": {
+   "n": 86,
+   "escalated": 7,
+   "llm_only": {
+    "recall": null,
+    "precision": null,
+    "f1": null,
+    "fpr": 0.0,
+    "acc": 1.0,
+    "flag_rate": 0.0
+   },
+   "encoder_only": {
+    "recall": null,
+    "precision": 0.0,
+    "f1": null,
+    "fpr": 0.151,
+    "acc": 0.849,
+    "flag_rate": 0.151
+   },
+   "cascade": {
+    "recall": null,
+    "precision": 0.0,
+    "f1": null,
+    "fpr": 0.105,
+    "acc": 0.895,
+    "flag_rate": 0.105
+   },
+   "random_route": {
+    "precision": 0.0,
+    "fpr": 0.139,
+    "acc": 0.861,
+    "flag_rate": 0.139
+   }
+  }
+ }
+}
