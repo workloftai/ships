@@ -1,0 +1,121 @@
+{
+ "n_train": 91,
+ "n_test": 62,
+ "test_accept_rate": 0.468,
+ "train_span": [
+  "2026-11-28",
+  "2026-12-11"
+ ],
+ "test_span": [
+  "2026-12-11",
+  "2026-12-28"
+ ],
+ "loop_log": [
+  {
+   "batch": 0,
+   "n": 10,
+   "agree": 4
+  },
+  {
+   "batch": 1,
+   "n": 10,
+   "agree": 4
+  },
+  {
+   "batch": 2,
+   "n": 10,
+   "agree": 3
+  },
+  {
+   "batch": 3,
+   "n": 10,
+   "agree": 4
+  },
+  {
+   "batch": 4,
+   "n": 10,
+   "agree": 3
+  },
+  {
+   "batch": 5,
+   "n": 10,
+   "agree": 4
+  },
+  {
+   "batch": 6,
+   "n": 10,
+   "agree": 5
+  },
+  {
+   "batch": 7,
+   "n": 10,
+   "agree": 7
+  },
+  {
+   "batch": 8,
+   "n": 10,
+   "agree": 4
+  },
+  {
+   "batch": 9,
+   "n": 1,
+   "agree": 0
+  }
+ ],
+ "judges": {
+  "bare": {
+   "n": 62,
+   "agree": 0.565,
+   "agree_95ci": [
+    0.441,
+    0.688
+   ],
+   "kappa": 0.162,
+   "pred_accept_rate": 0.806,
+   "model": "deepseek-v4-flash"
+  },
+  "rubric": {
+   "n": 62,
+   "agree": 0.468,
+   "agree_95ci": [
+    0.344,
+    0.592
+   ],
+   "kappa": -0.036,
+   "pred_accept_rate": 0.71,
+   "model": "haiku-4-5"
+  },
+  "examples": {
+   "n": 62,
+   "agree": 0.532,
+   "agree_95ci": [
+    0.408,
+    0.656
+   ],
+   "kappa": 0.111,
+   "pred_accept_rate": 0.903,
+   "model": "deepseek-v4-flash"
+  },
+  "loop": {
+   "n": 62,
+   "agree": 0.468,
+   "agree_95ci": [
+    0.344,
+    0.592
+   ],
+   "kappa": -0.02,
+   "pred_accept_rate": 0.839,
+   "model": "haiku-4-5"
+  },
+  "always_NOT_baseline": {
+   "n": 62,
+   "agree": 0.532,
+   "agree_95ci": [
+    0.408,
+    0.656
+   ],
+   "kappa": 0.0,
+   "pred_accept_rate": 0.0
+  }
+ }
+}

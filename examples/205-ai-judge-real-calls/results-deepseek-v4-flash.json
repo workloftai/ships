@@ -1,0 +1,137 @@
+{
+ "n_train": 91,
+ "n_test": 62,
+ "test_accept_rate": 0.468,
+ "train_span": [
+  "2026-11-28",
+  "2026-12-11"
+ ],
+ "test_span": [
+  "2026-12-11",
+  "2026-12-28"
+ ],
+ "loop_log": [
+  {
+   "batch": 0,
+   "n": 10,
+   "agree": 7
+  },
+  {
+   "batch": 1,
+   "n": 10,
+   "agree": 4
+  },
+  {
+   "batch": 2,
+   "n": 10,
+   "agree": 5
+  },
+  {
+   "batch": 3,
+   "n": 10,
+   "agree": 6
+  },
+  {
+   "batch": 4,
+   "n": 10,
+   "agree": 4
+  },
+  {
+   "batch": 5,
+   "n": 10,
+   "agree": 3
+  },
+  {
+   "batch": 6,
+   "n": 10,
+   "agree": 6
+  },
+  {
+   "batch": 7,
+   "n": 10,
+   "agree": 5
+  },
+  {
+   "batch": 8,
+   "n": 10,
+   "agree": 5
+  },
+  {
+   "batch": 9,
+   "n": 1,
+   "agree": 1
+  }
+ ],
+ "judges": {
+  "bare": {
+   "n": 62,
+   "agree": 0.532,
+   "agree_95ci": [
+    0.408,
+    0.656
+   ],
+   "kappa": 0.114,
+   "pred_accept_rate": 0.935,
+   "errors_dropped": 0,
+   "caught_NOT": "4/33",
+   "caught_ACCEPT": "29/29",
+   "model": "deepseek-v4-flash"
+  },
+  "rubric": {
+   "n": 62,
+   "agree": 0.532,
+   "agree_95ci": [
+    0.408,
+    0.656
+   ],
+   "kappa": 0.096,
+   "pred_accept_rate": 0.774,
+   "errors_dropped": 0,
+   "caught_NOT": "9/33",
+   "caught_ACCEPT": "24/29",
+   "model": "deepseek-v4-flash"
+  },
+  "examples": {
+   "n": 62,
+   "agree": 0.516,
+   "agree_95ci": [
+    0.392,
+    0.641
+   ],
+   "kappa": 0.086,
+   "pred_accept_rate": 0.952,
+   "errors_dropped": 0,
+   "caught_NOT": "3/33",
+   "caught_ACCEPT": "29/29",
+   "model": "deepseek-v4-flash"
+  },
+  "loop": {
+   "n": 62,
+   "agree": 0.5,
+   "agree_95ci": [
+    0.376,
+    0.624
+   ],
+   "kappa": 0.057,
+   "pred_accept_rate": 0.968,
+   "errors_dropped": 0,
+   "caught_NOT": "2/33",
+   "caught_ACCEPT": "29/29",
+   "model": "deepseek-v4-flash"
+  },
+  "always_NOT_baseline": {
+   "n": 62,
+   "agree": 0.532,
+   "agree_95ci": [
+    0.408,
+    0.656
+   ],
+   "kappa": 0.0,
+   "pred_accept_rate": 0.0,
+   "errors_dropped": 0,
+   "caught_NOT": "33/33",
+   "caught_ACCEPT": "0/29"
+  }
+ },
+ "model": "deepseek-v4-flash"
+}
