@@ -1,0 +1,25 @@
+{
+  "no_turn_tag": {
+    "schedules": 36130,
+    "violating": 17408,
+    "caught": [
+      "P3_stale_result",
+      "P5_duplicate"
+    ]
+  },
+  "no_cancel_check": {
+    "schedules": 72178,
+    "violating": 37769,
+    "caught": [
+      "P1_launch_after_cancel",
+      "P2_write_after_cancel"
+    ]
+  },
+  "no_revoke": {
+    "schedules": 44562,
+    "violating": 8844,
+    "caught": [
+      "P2_write_after_cancel"
+    ]
+  }
+}

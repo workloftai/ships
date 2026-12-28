@@ -1,0 +1,185 @@
+{
+  "scenarios": {
+    "S1_parallel_out_of_order": {
+      "naive": {
+        "schedules": 126,
+        "violating": 56,
+        "pct": 44.4,
+        "by_property": {
+          "P4_mispaired": 56
+        },
+        "secs": 0.0
+      },
+      "patched": {
+        "schedules": 126,
+        "violating": 0,
+        "pct": 0.0,
+        "by_property": {},
+        "secs": 0.0
+      },
+      "kernel": {
+        "schedules": 126,
+        "violating": 0,
+        "pct": 0.0,
+        "by_property": {},
+        "secs": 0.0
+      }
+    },
+    "S2_cancel_mid_turn": {
+      "naive": {
+        "schedules": 8191,
+        "violating": 2313,
+        "pct": 28.2,
+        "by_property": {
+          "P1_launch_after_cancel": 753,
+          "P2_write_after_cancel": 761,
+          "P3_stale_result": 126,
+          "P4_mispaired": 1616
+        },
+        "secs": 0.15
+      },
+      "patched": {
+        "schedules": 6069,
+        "violating": 3238,
+        "pct": 53.4,
+        "by_property": {
+          "P1_launch_after_cancel": 127,
+          "P2_write_after_cancel": 127,
+          "P3_stale_result": 3141
+        },
+        "secs": 0.11
+      },
+      "kernel": {
+        "schedules": 7494,
+        "violating": 0,
+        "pct": 0.0,
+        "by_property": {},
+        "secs": 0.16
+      }
+    },
+    "S3_cancel_then_resubmit": {
+      "naive": {
+        "schedules": 60314,
+        "violating": 48328,
+        "pct": 80.1,
+        "by_property": {
+          "L1_lost_result": 6493,
+          "P1_launch_after_cancel": 41087,
+          "P2_write_after_cancel": 25459,
+          "P3_stale_result": 26013,
+          "P4_mispaired": 20940
+        },
+        "secs": 1.53
+      },
+      "patched": {
+        "schedules": 31309,
+        "violating": 28875,
+        "pct": 92.2,
+        "by_property": {
+          "P1_launch_after_cancel": 17185,
+          "P2_write_after_cancel": 5913,
+          "P3_stale_result": 23423
+        },
+        "secs": 0.73
+      },
+      "kernel": {
+        "schedules": 20580,
+        "violating": 0,
+        "pct": 0.0,
+        "by_property": {},
+        "secs": 0.62
+      }
+    },
+    "S4_duplicate_delivery": {
+      "naive": {
+        "schedules": 10,
+        "violating": 0,
+        "pct": 0.0,
+        "by_property": {},
+        "secs": 0.0
+      },
+      "patched": {
+        "schedules": 10,
+        "violating": 6,
+        "pct": 60.0,
+        "by_property": {
+          "P5_duplicate": 6
+        },
+        "secs": 0.0
+      },
+      "kernel": {
+        "schedules": 10,
+        "violating": 0,
+        "pct": 0.0,
+        "by_property": {},
+        "secs": 0.0
+      }
+    },
+    "S5_parallel_dup": {
+      "naive": {
+        "schedules": 7920,
+        "violating": 5246,
+        "pct": 66.2,
+        "by_property": {
+          "L1_lost_result": 3300,
+          "P4_mispaired": 5246,
+          "P5_duplicate": 3300
+        },
+        "secs": 0.16
+      },
+      "patched": {
+        "schedules": 6600,
+        "violating": 4752,
+        "pct": 72.0,
+        "by_property": {
+          "P5_duplicate": 4752
+        },
+        "secs": 0.13
+      },
+      "kernel": {
+        "schedules": 7920,
+        "violating": 0,
+        "pct": 0.0,
+        "by_property": {},
+        "secs": 0.2
+      }
+    },
+    "S6_resubmit_two_calls": {
+      "naive": {
+        "schedules": 2000000,
+        "violating": 2000000,
+        "pct": 100.0,
+        "by_property": {
+          "P1_launch_after_cancel": 2000000,
+          "P2_write_after_cancel": 326452,
+          "P3_stale_result": 985015,
+          "P4_mispaired": 828294
+        },
+        "secs": 53.5
+      },
+      "patched": {
+        "schedules": 2000000,
+        "violating": 1999993,
+        "pct": 100.0,
+        "by_property": {
+          "P1_launch_after_cancel": 1999991,
+          "P2_write_after_cancel": 7825,
+          "P3_stale_result": 1925184
+        },
+        "secs": 51.92
+      },
+      "kernel": {
+        "schedules": 2000000,
+        "violating": 0,
+        "pct": 0.0,
+        "by_property": {},
+        "secs": 60.35
+      }
+    }
+  },
+  "latency": {
+    "1_calls_per_turn_us": 0.61,
+    "5_calls_per_turn_us": 1.98,
+    "20_calls_per_turn_us": 7.21
+  }
+}
