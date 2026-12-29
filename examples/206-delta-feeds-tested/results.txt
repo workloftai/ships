@@ -1,0 +1,38 @@
+=== sessions=headless safe=0
+window: last 14 days, transcripts scanned: 1490, sessions with UserPromptSubmit context: 426
+hook                          fires nonempty  full_tok delta_tok  saved
+recovered_state_prompt          404      404     45618     45720  -0.2%
+<persisted>                      22       22     12529     12383   1.2%
+<recipe_library>                 19       19      6326      6331  -0.1%
+TOTAL                           445      445     64474     64433   0.1%
+top sessions by repeated tokens (repeat_tok, full_tok, delta_tok, session):
+=== sessions=headless safe=1
+window: last 14 days, transcripts scanned: 1490, sessions with UserPromptSubmit context: 426
+hook                          fires nonempty  full_tok delta_tok  saved
+recovered_state_prompt          404      404     45618     45720  -0.2%
+<persisted>                      22       22     12529     12383   1.2%
+<recipe_library>                 19       19      6326      6331  -0.1%
+TOTAL                           445      445     64474     64433   0.1%
+top sessions by repeated tokens (repeat_tok, full_tok, delta_tok, session):
+=== sessions=bob-chat safe=0
+window: last 14 days, transcripts scanned: 31, sessions with UserPromptSubmit context: 30
+hook                          fires nonempty  full_tok delta_tok  saved
+<playbook>                      357      357    146182    134142   8.2%
+<recipe_library>                317      317     80300     20065  75.0%
+recovered_state_prompt          708      708     70473     15923  77.4%
+<persisted>                       9        9      5000      4944   1.1%
+<recipe_router>                  18       18      2814      1494  46.9%
+<account_brief>                   1        1      2079      2079  -0.0%
+TOTAL                          1410     1410    306848    178647  41.8%
+top sessions by repeated tokens (repeat_tok, full_tok, delta_tok, session):
+=== sessions=bob-chat safe=1
+window: last 14 days, transcripts scanned: 31, sessions with UserPromptSubmit context: 30
+hook                          fires nonempty  full_tok delta_tok  saved
+<playbook>                      357      357    146182    134272   8.1%
+<recipe_library>                317      317     80300     65589  18.3%
+recovered_state_prompt          708      708     70473     70650  -0.3%
+<persisted>                       9        9      5000      4944   1.1%
+<recipe_router>                  18       18      2814      2757   2.0%
+<account_brief>                   1        1      2079      2079  -0.0%
+TOTAL                          1410     1410    306848    280291   8.7%
+top sessions by repeated tokens (repeat_tok, full_tok, delta_tok, session):
